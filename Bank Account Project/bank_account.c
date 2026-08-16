@@ -4,7 +4,7 @@
 #define MAX 100
 int main() {
     FILE *in, *out;
-    int index=0,i ,j;
+    int index=0,i ,j, one_or_two;
     ACCOUNT accounts[MAX], temp;
     char target_account_no[10], type;
     double amount;
@@ -21,9 +21,28 @@ int main() {
                                       &accounts[index].balance) == 4) {
         index++;
     }
-    fclose(in);
 
-    printf("Please enter the no of account you want to make change.\n");
+    fclose(in);
+    while (1) {
+        printf("Please Enter '1' for listing accounts, '2' for exit.\n");
+        scanf("%d", &one_or_two);
+        if (one_or_two == 1) {
+            for (i=0;i<index;i++) {
+                printf("AccountNo: %s\n",accounts[i].account_no);
+                printf("Owner Name: %s\n", accounts[i].owner_first_name);
+                printf("Owner Last Name: %s\n", accounts[i].owner_last_name);
+                printf("Balance: %.2lf\n\n", accounts[i].balance);
+            }
+        }
+        else if (one_or_two == 2) {
+            break;}
+        else
+        {
+            printf("Unvalid entry.Try Again!\n");
+        }
+    }
+
+    /*printf("Please enter the no of account you want to make change.\n");
     scanf("%s", target_account_no);
     printf("Please enter the type of transaction you want to make.\"D\" for deposit, \"W\" for withdraw.\n");
     scanf(" %c" ,&type);
@@ -75,6 +94,7 @@ int main() {
                                         accounts[i].owner_last_name,
                                         accounts[i].balance);
     }
+    */
     fclose(out);
 
     return 0;
