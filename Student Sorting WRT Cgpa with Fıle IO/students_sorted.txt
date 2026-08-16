@@ -1,0 +1,8 @@
+8 Dede 3.92
+3 Davut 3.81
+7 Emir 3.72
+6 Behran 3.60
+4 Mahmut 3.59
+2 Süleyman 3.26
+5 Mete 3.10
+1 Ahmet 1.21
