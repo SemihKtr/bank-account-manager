@@ -1,11 +1,24 @@
 #ifndef BANK_ACCOUNT_H
 #define BANK_ACCOUNT_H
+#define MAX 100
+#define MAX_ACCOUNT_NO_LENGTH 10
+
 typedef struct account {
     char account_no[10];
     char owner_first_name[20];
     char owner_last_name[20];
     double balance;
 }ACCOUNT;
+
+void print_menu(void);
+int read_accounts(ACCOUNT accounts[], int MAX);
+void print_accounts(ACCOUNT accounts[], int acc_count);
+int deposit(ACCOUNT accounts[], int acc_count, char target_account_no[], double amount);
+int withdraw(ACCOUNT accoutns[], int acc_count, char target_account_no[], double amount);
+int write_accounts(ACCOUNT accounts[], int acc_count);
+void account_sorting(ACCOUNT accounts[], int acc_count);
+int find_account_index(ACCOUNT accounts[], int acc_count, char target_account_no[]);
+int validate_account_no(char account_no[]);
 
 
 #endif

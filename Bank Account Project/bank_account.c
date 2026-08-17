@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "bank_account.h"
 #include <string.h>
-#define MAX 100
 int main() {
     FILE *in, *out;
     int index=0,i ,j, one_or_two;
