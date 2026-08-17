@@ -42,6 +42,13 @@ void print_accounts(ACCOUNT accounts[], int acc_count) {
     }
 }
 
+void print_one_account(ACCOUNT account) {
+    printf("AccountNo: %s\n", account.account_no);
+    printf("Owner Name: %s\n", account.owner_first_name);
+    printf("Owner Last Name: %s\n", account.owner_last_name);
+    printf("Balance: %.2lf\n\n", account.balance);)
+}
+
 int deposit(ACCOUNT accounts[], int acc_count, char target_account_no[], double amount) {
     int i;
     for (i=0;i<acc_count;i++) {
@@ -142,5 +149,22 @@ int validate_account_no(char account_no[]) {
         return 1;
     }
 }
+
+void search_by_account_no(ACCOUNT accounts[], int acc_count, char account_no[]) {
+    print_one_account(accounts[find_account_index(accounts, acc_count, account_no)]);
+}
+void search_by_name(ACCOUNT accounts[], int acc_count, char first_name[], char last_name[]) {
+    int i;
+    for (i=0;i<acc_count;i++) {
+        if ((strcmp(first_name, accounts[i].owner_first_name)==0)&&(strcmp(last_name, accounts[i].owner_last_name)==0)) {
+            print_one_account(accounts[i]);
+}
+double total_balance(){}
+void find_richest(){}
+void find_poorest(){}
+int transfer(){}
+int add_account(){}
+int delete_account(){}
+
 
 
