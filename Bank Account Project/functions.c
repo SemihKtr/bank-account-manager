@@ -46,7 +46,7 @@ void print_one_account(ACCOUNT account) {
     printf("AccountNo: %s\n", account.account_no);
     printf("Owner Name: %s\n", account.owner_first_name);
     printf("Owner Last Name: %s\n", account.owner_last_name);
-    printf("Balance: %.2lf\n\n", account.balance);)
+    printf("Balance: %.2lf\n\n", account.balance);
 }
 
 int deposit(ACCOUNT accounts[], int acc_count, char target_account_no[], double amount) {
@@ -81,6 +81,7 @@ int withdraw(ACCOUNT accounts[], int acc_count, char target_account_no[], double
             }
         }
     }
+    return 0;
 }
 
 int write_accounts(ACCOUNT accounts[], int acc_count) {
@@ -113,7 +114,7 @@ void account_sorting(ACCOUNT accounts[], int acc_count) {
             }
         }
     }
-}ß
+}
 
 int find_account_index(ACCOUNT accounts[], int acc_count, char target_account_no[]) {
     int i, index=0;
@@ -124,7 +125,7 @@ int find_account_index(ACCOUNT accounts[], int acc_count, char target_account_no
         }
     }
     printf("Account not found.\n");
-    return 0;
+    return -1;
 }
 int validate_amount(double amount) {
     if (amount <0) {
@@ -151,17 +152,50 @@ int validate_account_no(char account_no[]) {
 }
 
 void search_by_account_no(ACCOUNT accounts[], int acc_count, char account_no[]) {
-    print_one_account(accounts[find_account_index(accounts, acc_count, account_no)]);
+    int index=find_account_index(accounts, acc_count, account_no);
+    if (index != -1) {
+        print_one_account(accounts[index]);
+    }
 }
 void search_by_name(ACCOUNT accounts[], int acc_count, char first_name[], char last_name[]) {
     int i;
     for (i=0;i<acc_count;i++) {
         if ((strcmp(first_name, accounts[i].owner_first_name)==0)&&(strcmp(last_name, accounts[i].owner_last_name)==0)) {
             print_one_account(accounts[i]);
+        }
+    }
 }
-double total_balance(){}
-void find_richest(){}
-void find_poorest(){}
+double total_balance(ACCOUNT accounts[], int acc_count) {
+    double total=0;
+    int i;
+    for (i=0;i<acc_count;i++) {
+        total += accounts[i].balance;
+    }
+    return total;
+}
+void find_richest(ACCOUNT accounts[], int acc_count) {
+    int i, index=0;
+    double max=0;
+    max=accounts[0].balance;
+    for (i=0;i<acc_count;i++) {
+        if ( accounts[i].balace > max) {
+            max=accounts[i].balance;
+            index=i;
+        }
+    }
+    printf("Richest account: %s\n", accounts[index].account_no);
+}
+void find_poorest(ACCOUNT accounts[], int acc_count){
+    int i, index=0;
+    double min=0;
+    max=accounts[0].balance;
+    for (i=0;i<acc_count;i++) {
+        if ( accounts[i].balace < min) {
+            min=accounts[i].balance;
+            index=i;
+        }
+    }
+    printf("Poorest account: %s\n", accounts[index].account_no);}
 int transfer(){}
 int add_account(){}
 int delete_account(){}

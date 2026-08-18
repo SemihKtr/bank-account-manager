@@ -19,6 +19,11 @@ int write_accounts(ACCOUNT accounts[], int acc_count);
 void account_sorting(ACCOUNT accounts[], int acc_count);
 int find_account_index(ACCOUNT accounts[], int acc_count, char target_account_no[]);
 int validate_account_no(char account_no[]);
+void search_by_name(ACCOUNT accounts[], int acc_count, char first_name[], char last_name[]);
+void search_by_account_no(ACCOUNT accounts[], int acc_count, char account_no[]);
+double total_balance(ACCOUNT accounts[], int acc_count);
+void find_richest(ACCOUNT accounts[], int acc_count);
+void find_poorest(ACCOUNT accounts[], int acc_count);
 
 
 #endif
