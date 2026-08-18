@@ -1,7 +1,11 @@
 #ifndef BANK_ACCOUNT_H
 #define BANK_ACCOUNT_H
-#define MAX 100
+#define MAX_ACCOUNT_SIZE 100
 #define MAX_ACCOUNT_NO_LENGTH 10
+#define MAX_NAMES_LENGTH 20
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef struct account {
     char account_no[10];
@@ -24,6 +28,9 @@ void search_by_account_no(ACCOUNT accounts[], int acc_count, char account_no[]);
 double total_balance(ACCOUNT accounts[], int acc_count);
 void find_richest(ACCOUNT accounts[], int acc_count);
 void find_poorest(ACCOUNT accounts[], int acc_count);
+int add_account(ACCOUNT **accounts, int acc_count);
+int transfer(ACCOUNT accounts[], int acc_count, char source_acc[], char target_acc[], double amount);
+
 
 
 #endif

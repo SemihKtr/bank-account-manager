@@ -1,10 +1,8 @@
-#include <stdio.h>
 #include "bank_account.h"
-#include <string.h>
 int main() {
     FILE *in, *out;
     int index=0,i ,j, one_or_two;
-    ACCOUNT accounts[MAX], temp;
+    ACCOUNT *accounts=NULL, temp;
     char target_account_no[10];
     double amount;
 
@@ -21,6 +19,7 @@ int main() {
     }
 
     fclose(in);
+    accounts=malloc(sizeof(ACCOUNT)*index);
     while (1) {
         printf("Please Enter '1' for listing accounts, '2' for deposit, '3' for withdraw, and '4' for exit.\n");
         scanf("%d", &one_or_two);

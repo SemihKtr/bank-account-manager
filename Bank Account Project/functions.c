@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "bank_account.h"
 #include <string.h>
-int read_accounts(ACCOUNT accounts[], int MAX) {
+int read_accounts(ACCOUNT accounts[]) {
     int acc_count=0;
     FILE *in= fopen("accounts.txt", "r");
     if (in == NULL) {
@@ -13,7 +13,7 @@ int read_accounts(ACCOUNT accounts[], int MAX) {
                                        accounts[acc_count].owner_last_name,
                                        &accounts[acc_count].balance) == 4) {
         acc_count++;
-        if (acc_count >= MAX) {
+        if (acc_count >= MAX_ACCOUNT_SIZE) {
             break;
         }
     }
@@ -124,7 +124,6 @@ int find_account_index(ACCOUNT accounts[], int acc_count, char target_account_no
             return index;
         }
     }
-    printf("Account not found.\n");
     return -1;
 }
 int validate_amount(double amount) {
@@ -178,7 +177,7 @@ void find_richest(ACCOUNT accounts[], int acc_count) {
     double max=0;
     max=accounts[0].balance;
     for (i=0;i<acc_count;i++) {
-        if ( accounts[i].balace > max) {
+        if ( accounts[i].balance > max) {
             max=accounts[i].balance;
             index=i;
         }
@@ -188,17 +187,103 @@ void find_richest(ACCOUNT accounts[], int acc_count) {
 void find_poorest(ACCOUNT accounts[], int acc_count){
     int i, index=0;
     double min=0;
-    max=accounts[0].balance;
+    min=accounts[0].balance;
     for (i=0;i<acc_count;i++) {
-        if ( accounts[i].balace < min) {
+        if ( accounts[i].balance < min) {
             min=accounts[i].balance;
             index=i;
         }
     }
-    printf("Poorest account: %s\n", accounts[index].account_no);}
-int transfer(){}
-int add_account(){}
-int delete_account(){}
+    printf("Poorest account: %s\n", accounts[index].account_no);
+}
+
+int transfer(ACCOUNT accounts[], int acc_count, char source_acc[], char target_acc[], double amount) {
+    int i;
+    if (withdraw(accounts, acc_count, source_acc, amount)){
+        if (deposit(accounts, acc_count, target_acc, amount)) {
+            printf("Transfer has been completed\n");
+            return 1;
+        }
+        else {
+            deposit(accounts, acc_count, source_acc, amount);
+            printf("Transfer has not been completed\n");
+            return 0;
+        }
+    }
+    return 0;
+}
+int add_account(ACCOUNT **accounts, int acc_count) {
+    char new_account_no[MAX_ACCOUNT_NO_LENGTH];
+    char first_name[20];
+    char last_name[20];
+    double balance;
+    ACCOUNT *new_account_array;
+    if (acc_count >= MAX_ACCOUNT_SIZE) {
+        return acc_count;
+    }
+    printf("Please enter the new account number:\n");
+    scanf("%s", new_account_no);
+    printf("Please enter the first name: (Names should have length less then 20!)\n");
+    scanf("%s", first_name);
+    printf("Please enter the last name: (Names should have length less then 20!)\n");
+    scanf("%s", last_name);
+    printf("Please enter the initial balance:\n");
+    scanf("%lf", &balance);
+    if (find_account_index(*accounts, acc_count, new_account_no)!=-1) {
+        printf("Account number already exists. Please enter a unique account number.\n");
+        return acc_count;
+    }
+    if (validate_account_no(new_account_no) == 0) {
+        return acc_count;
+    }
+    if (validate_amount(balance) == 0) {
+        return acc_count;
+    }
+    new_account_array = realloc(*accounts, (acc_count + 1) * sizeof(ACCOUNT));
+    if (new_account_array == NULL) {
+        printf("Memory allocation failed!\n");
+        return acc_count;
+    }
+    *accounts=new_account_array;
+
+    strcpy((*accounts)[acc_count].account_no,new_account_no);
+    strcpy((*accounts)[acc_count].owner_first_name, first_name);
+    strcpy((*accounts)[acc_count].owner_last_name, last_name);
+    (*accounts)[acc_count].balance = balance;
+    acc_count++;
+    return acc_count;
+}
+int delete_account(ACCOUNT **accounts, int acc_count) {
+    char target_account_no[MAX_ACCOUNT_NO_LENGTH];
+    int index, i;
+    ACCOUNT *new_account_array;
+
+    printf("Please enter the account number you want to delete:\n");
+    scanf("%s", target_account_no);
+    index=find_account_index(*accounts, acc_count, target_account_no);
+    if (index==-1) {
+        printf("Account not found.\n");
+        return acc_count;
+    }
+    for (i=index;i+1<acc_count;i++) {
+        (*accounts)[i]=(*accounts)[i+1];
+    }
+    acc_count--;
+    if (acc_count==0) {
+        free(*accounts);
+        *accounts=NULL;
+    }
+    else {
+        new_account_array=realloc(*accounts, (acc_count)*sizeof(ACCOUNT));
+        if (new_account_array==NULL) {
+            printf("Memory allocation failed!\n");
+            return acc_count;
+        }
+        *accounts=new_account_array;
+    }
+    printf("Account deleted successfully.\n");
+    return acc_count;
+}
 
 
 
