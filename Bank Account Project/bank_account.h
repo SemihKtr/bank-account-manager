@@ -30,6 +30,8 @@ void find_richest(ACCOUNT accounts[], int acc_count);
 void find_poorest(ACCOUNT accounts[], int acc_count);
 int add_account(ACCOUNT **accounts, int acc_count);
 int transfer(ACCOUNT accounts[], int acc_count, char source_acc[], char target_acc[], double amount);
+int delete_account(ACCOUNT **accounts, int acc_count);
+
 
 
 
