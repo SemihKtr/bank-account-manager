@@ -1,8 +1,8 @@
 #ifndef BANK_ACCOUNT_H
 #define BANK_ACCOUNT_H
 #define MAX_ACCOUNT_SIZE 100
-#define MAX_ACCOUNT_NO_LENGTH 10
-#define MAX_NAMES_LENGTH 20
+#define MAX_ACCOUNT_NO_LENGTH 11
+#define MAX_NAMES_LENGTH 21
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -16,5 +16,5 @@ AC012 Selin Aslan 7800.00
 AC002 Elif Demir 8200.00
 AC015 Gizem Tas 9999.99
 AC004 Zeynep Sahin 12500.25
-AC008 Fatma Ozturk 15000.00
-AC016 Süleyman Kıtır 62000.00
+AC064 Halil Coşkun 20000.00
+AC008 Fatma Ozturk 27000.00

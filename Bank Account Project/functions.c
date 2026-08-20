@@ -61,7 +61,7 @@ void print_one_account(ACCOUNT account) {
 }
 
 int validate_amount(double amount) {
-    if (amount <0) {
+    if (amount <=0) {
         printf("Invalid amount.\n\n");
         return 0;
     }
@@ -118,12 +118,23 @@ int deposit(ACCOUNT accounts[], int acc_count) {
     double amount;
     int result;
     printf("Please enter the account number you want to deposit:\n");
-    scanf("%9s", target_account_no);
+    if (scanf("%10s", target_account_no)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n');
+        return 0;
+    }
+
     printf("Please enter the amount you want to deposit:\n");
-    scanf("%lf", &amount);
+    if (scanf("%lf", &amount)!=1) {
+        printf("Invalid input. Please enter a valid amount.\n\n");
+        while (getchar() != '\n');
+        return 0;
+    }
+
     result=deposit_core(accounts, acc_count, target_account_no, amount);
     if (result) {
         printf("Deposit has been completed\n\n");
+        write_accounts(&accounts, acc_count);
         return 1;
     }
     else {
@@ -137,12 +148,21 @@ int withdraw(ACCOUNT accounts[], int acc_count) {
     double amount;
     int result;
     printf("Please enter the account number you want to withdraw:\n");
-    scanf("%9s", target_account_no);
+    if (scanf("%10s", target_account_no)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n');
+        return 0;
+    }
     printf("Please enter the amount you want to withdraw:\n");
-    scanf("%lf", &amount);
+    if (scanf("%lf", &amount)!=1) {
+        printf("Invalid input. Please enter a valid amount.\n\n");
+        while (getchar() != '\n');
+        return 0;
+    }
     result=withdraw_core(accounts, acc_count, target_account_no, amount);
     if (result) {
         printf("Withdrawal has been completed\n\n");
+        write_accounts(&accounts, acc_count);
         return 1;
     }
     else {
@@ -196,16 +216,24 @@ void account_sorting(ACCOUNT accounts[], int acc_count) {
             }
         }
     }
+
 }
 
 void search_by_account_no(ACCOUNT accounts[], int acc_count) {
     char account_no[MAX_ACCOUNT_NO_LENGTH];
     int index;
     printf("Please enter the account number you want to search:\n");
-    scanf("%9s", account_no);
+    if (scanf("%10s", account_no)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n');
+        return;
+    }
     index=find_account_index(accounts, acc_count, account_no);
     if (index != -1) {
         print_one_account(accounts[index]);
+    }
+    else {
+        printf("Account not found.\n\n");
     }
 }
 
@@ -214,14 +242,24 @@ void search_by_name(ACCOUNT accounts[], int acc_count) {
     char last_name[20];
     int i;
     printf("Please enter the first name:\n");
-    scanf("%19s", first_name);
+    if (scanf("%20s", first_name)!=1) {
+        printf("Invalid input. Please enter a valid first name.\n\n");
+        while (getchar() != '\n');
+        return;
+    }
     printf("Please enter the last name:\n");
-    scanf("%19s", last_name);
+    if (scanf("%20s", last_name)!=1) {
+        printf("Invalid input. Please enter a valid last name.\n\n");
+        while (getchar() != '\n');
+        return;
+    }
     for (i=0;i<acc_count;i++) {
         if ((strcmp(first_name, accounts[i].owner_first_name)==0)&&(strcmp(last_name, accounts[i].owner_last_name)==0)) {
             print_one_account(accounts[i]);
+            return;
         }
     }
+    printf("Account not found.\n\n");
 }
 
 double total_balance(ACCOUNT accounts[], int acc_count) {
@@ -247,7 +285,7 @@ void find_richest(ACCOUNT accounts[], int acc_count) {
             index=i;
         }
     }
-    printf("Richest account: %s\n\n", accounts[index].account_no);
+    print_one_account(accounts[index]);
 }
 
 void find_poorest(ACCOUNT accounts[], int acc_count){
@@ -264,7 +302,7 @@ void find_poorest(ACCOUNT accounts[], int acc_count){
             index=i;
         }
     }
-    printf("Poorest account: %s\n\n", accounts[index].account_no);
+    print_one_account(accounts[index]);
 }
 
 int transfer(ACCOUNT accounts[], int acc_count) {
@@ -272,14 +310,42 @@ int transfer(ACCOUNT accounts[], int acc_count) {
     char target_acc[MAX_ACCOUNT_NO_LENGTH];
     double amount;
     printf("Please enter the source account number:\n");
-    scanf("%9s", source_acc);
+    if (scanf("%10s", source_acc)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n')
+            ;
+        return 0;
+    }
     printf("Please enter the target account number:\n");
-    scanf("%9s", target_acc);
+    if (scanf("%10s", target_acc)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n')
+            ;
+        return 0;
+    }
     printf("Please enter the amount you want to transfer:\n");
-    scanf("%lf", &amount);
+    if (scanf("%lf", &amount)!=1) {
+        printf("Invalid input. Please enter a valid amount.\n\n");
+        while (getchar() != '\n')
+            ;
+        return 0;
+    }
+    if (source_acc[0]=='\0' || target_acc[0]=='\0') {
+        printf("Account numbers cannot be empty.\n\n");
+        return 0;
+    }
+    if (strcmp(source_acc, target_acc) == 0) {
+        printf("Source and target account numbers cannot be the same.\n\n");
+        return 0;
+    }
+    if (validate_amount(amount)==0) {
+        return 0;
+    }
+
     if (withdraw_core(accounts, acc_count, source_acc, amount)) {
         if (deposit_core(accounts, acc_count, target_acc, amount)) {
             printf("Transfer has been completed\n\n");
+            write_accounts(&accounts, acc_count);
             return 1;
         }
         else {
@@ -301,13 +367,29 @@ int add_account(ACCOUNT **accounts, int acc_count) {
         return acc_count;
     }
     printf("Please enter the new account number:\n");
-    scanf("%9s", new_account_no);
+    if (scanf("%10s", new_account_no)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n');
+        return acc_count;
+    }
     printf("Please enter the first name: (Names should have length less then 20!)\n");
-    scanf("%19s", first_name);
+    if (scanf("%20s", first_name)!=1) {
+        printf("Invalid input. Please enter a valid first name.\n\n");
+        while (getchar() != '\n');
+        return acc_count;
+    }
     printf("Please enter the last name: (Names should have length less then 20!)\n");
-    scanf("%19s", last_name);
+    if (scanf("%20s", last_name)!=1) {
+        printf("Invalid input. Please enter a valid last name.\n\n");
+        while (getchar() != '\n');
+        return acc_count;
+    }
     printf("Please enter the initial balance:\n");
-    scanf("%lf", &balance);
+    if (scanf("%lf", &balance)!=1) {
+        printf("Invalid input. Please enter a valid amount.\n\n");
+        while (getchar() != '\n');
+        return acc_count;
+    }
     if (find_account_index(*accounts, acc_count, new_account_no)!=-1) {
         printf("Account number already exists. Please enter a unique account number.\n\n");
         return acc_count;
@@ -330,6 +412,7 @@ int add_account(ACCOUNT **accounts, int acc_count) {
     strcpy((*accounts)[acc_count].owner_last_name, last_name);
     (*accounts)[acc_count].balance = balance;
     acc_count++;
+    write_accounts(accounts, acc_count);
     return acc_count;
 }
 
@@ -339,7 +422,11 @@ int delete_account(ACCOUNT **accounts, int acc_count) {
     ACCOUNT *new_account_array;
 
     printf("Please enter the account number you want to delete:\n");
-    scanf("%9s", target_account_no);
+    if (scanf("%9s", target_account_no)!=1) {
+        printf("Invalid input. Please enter a valid account number.\n\n");
+        while (getchar() != '\n');
+        return acc_count;
+    }
     index=find_account_index(*accounts, acc_count, target_account_no);
     if (index==-1) {
         printf("Account not found.\n\n");
@@ -362,8 +449,6 @@ int delete_account(ACCOUNT **accounts, int acc_count) {
         *accounts=new_account_array;
     }
     printf("Account deleted successfully.\n\n");
+    write_accounts(accounts, acc_count);
     return acc_count;
 }
-
-
-
