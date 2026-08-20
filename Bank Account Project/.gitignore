@@ -1,0 +1,14 @@
+# Derlenmiş çalıştırılabilir dosya
+bank_account
+*.o
+*.out
+
+# CLion / IDE ayarları
+.idea/
+cmake-build-*/
+
+# macOS
+.DS_Store
+
+# Program çalışırken oluşan çıktı dosyaları (istersen tutabilirsin, sen karar ver)
+accounts_sorted.txt
