@@ -238,8 +238,8 @@ void search_by_account_no(ACCOUNT accounts[], int acc_count) {
 }
 
 void search_by_name(ACCOUNT accounts[], int acc_count) {
-    char first_name[20];
-    char last_name[20];
+    char first_name[MAX_ACCOUNT_NO_LENGTH];
+    char last_name[MAX_ACCOUNT_NO_LENGTH];
     int i;
     printf("Please enter the first name:\n");
     if (scanf("%20s", first_name)!=1) {
@@ -359,8 +359,8 @@ int transfer(ACCOUNT accounts[], int acc_count) {
 
 int add_account(ACCOUNT **accounts, int acc_count) {
     char new_account_no[MAX_ACCOUNT_NO_LENGTH];
-    char first_name[20];
-    char last_name[20];
+    char first_name[MAX_NAMES_LENGTH];
+    char last_name[MAX_NAMES_LENGTH];
     double balance;
     ACCOUNT *new_account_array;
     if (acc_count >= MAX_ACCOUNT_SIZE) {

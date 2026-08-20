@@ -8,9 +8,9 @@
 #include <string.h>
 
 typedef struct account {
-    char account_no[10];
-    char owner_first_name[20];
-    char owner_last_name[20];
+    char account_no[11];
+    char owner_first_name[21];
+    char owner_last_name[21];
     double balance;
 }ACCOUNT;
 
